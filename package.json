@@ -1,0 +1,21 @@
+{
+  "name": "restoran-siparis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "pnpm --filter @restoran/server dev",
+    "dev:web": "pnpm --filter @restoran/web dev",
+    "build:web": "pnpm --filter @restoran/web build",
+    "android:sync": "pnpm --filter @restoran/web android:sync",
+    "android:apk": "powershell -ExecutionPolicy Bypass -File ./scripts/build-apk.ps1",
+    "desktop:dev": "pnpm --filter @restoran/desktop dev",
+    "desktop:build": "pnpm --filter @restoran/desktop build",
+    "start": "pnpm --filter @restoran/server start",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @restoran/server db:generate",
+    "db:migrate": "pnpm --filter @restoran/server db:migrate",
+    "db:seed": "pnpm --filter @restoran/server db:seed",
+    "printers:sim": "pnpm --filter @restoran/server printers:sim"
+  }
+}

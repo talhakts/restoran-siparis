@@ -1,0 +1,34 @@
+appId: com.adisyonpos.desktop
+productName: AdisyonPOS
+directories:
+  output: release
+files:
+  - dist/main.cjs
+  - package.json
+extraResources:
+  - from: dist/runtime
+    to: runtime
+  - from: dist/server
+    to: server
+  - from: dist/server/node_modules/better-sqlite3
+    to: server/node_modules/better-sqlite3
+    filter:
+      - '**/*'
+  - from: ../web/dist
+    to: web-dist
+  - from: ../server/drizzle
+    to: drizzle
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  script: build/installer.nsi
+  warningsAsErrors: false
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AdisyonPOS
+  artifactName: AdisyonPOS-Setup-${version}.${ext}
